@@ -2417,7 +2417,7 @@
                     user: "Find concrete data on the trends", 
                     llm1: "Using the search tool...",
                     intermediate: "Starting data research...",
-                    llm2: "Found statistics: 78% of enterprises adopted generative AI in 2024..."
+                    llm2: "Found data on enterprise adoption of generative AI."
                 },
                 phase3: {
                     user: "Analyze the collected data and generate a report with charts on the main trends",
@@ -2661,7 +2661,7 @@
         var l3UserMessage = "What are the main AI trends in 2024?";
         var l3LlmResponse1 = "Starting research on AI trends...";
         var l3FinalResponse = "Main trends: enterprise generative AI, autonomous agents, multimodal models.";
-        var l3IntermediateMsg = "Sto cercando informazioni aggiornate...";
+        var l3IntermediateMsg = "Searching for up-to-date information...";
         
         // L3 saveState + buildContext (uses L3 arrow IDs)
         async function l3SaveStateAndBuildContext() {
@@ -3395,7 +3395,7 @@
                     hideBall2('flow-ball-2');
                     setGlow('user-icon-img', 'glow-blue', true);
                     document.getElementById('chat-assistant').classList.add('visible');
-                    await typeText('chat-assistant-text', activeScenario.phase2.llm2.substring(0, 60) + '...');
+                    await typeText('chat-assistant-text', activeScenario.phase2.llm2);
                     document.getElementById('chat-artifact-icon').classList.add('visible');
                     await sleep(200);
                     setGlow('user-icon-img', 'glow-blue', false);
@@ -4792,11 +4792,13 @@ fullReset();
             l3UserMsg: "What are the main AI trends in 2024?",
             l3LlmResp1: "Starting research on AI trends...",
             l3FinalResp: "Main trends: enterprise generative AI, autonomous agents, multimodal models.",
-            p3User1: "Find concrete data on the trends",
             p3User2: "Analyze the collected data and generate a report with charts on the main trends",
             p3Llm: "Complex task. Decomposing into parallel sub-tasks: P3.1=data analysis, P3.2=chart generation...",
-            p3Llm2: "Found statistics: 78% of enterprises adopted generative AI in 2024...",
             p3Assist: "Report with analysis and charts on trends completed.",
+            l3Inter: "Searching for up-to-date information...",
+            p3User1: "Find concrete data on the trends",
+            p3Llm1: "Using the search tool...",
+            p3Llm2: "Found data on enterprise adoption of generative AI.",
             p3Inter1: "Starting data research...",
             p3Inter2: "Processing with 2 parallel tasks...",
             // Phase4 chat
@@ -4813,11 +4815,11 @@ fullReset();
             b1Title: "Phase 1: Conversations",
             b1Sub: "Layer 3 \u2014 Application Orchestration",
             b2Title: "Phase 2: Processing",
-            b2Sub: "Morphing L3 \u2192 L4 \u2014 Same logic, process perspective",
+            b2Sub: "Morphing L3 \u2192 L4 \u2014 Same kind of interaction, seen as a process",
             b3Title: "Phase 3: Multiprocessing",
             b3Sub: "Parallel child process orchestration",
             b4Title: "Phase 4: Full Operational",
-            b4Sub: "Cognitive PC \u2192 Cognitive Server \u2014 architectural vision: defined, not built",
+            b4Sub: "Cognitive PC \u2192 Cognitive Server \u2014 architectural vision, not built",
             bDoneTitle: "Demo Complete",
             bDoneSub: "AI-Machine Cognitive OS \u2014 Full Architecture"
         },
@@ -4825,11 +4827,13 @@ fullReset();
             l3UserMsg: "Quali sono i trend principali dell'AI nel 2024?",
             l3LlmResp1: "Avvio ricerca informazioni sui trend AI...",
             l3FinalResp: "I trend principali: AI generativa enterprise, agenti autonomi, modelli multimodali.",
-            p3User1: "Trova dati concreti sui trend",
             p3User2: "Analizza i dati raccolti e genera un report con grafici sui trend principali",
             p3Llm: "Task complesso. Decompongo in sotto-task paralleli: P3.1=analisi dati, P3.2=generazione grafici...",
-            p3Llm2: "Ho trovato statistiche: 78% enterprise adotta AI generativa nel 2024...",
             p3Assist: "Report con analisi e grafici sui trend completato.",
+            l3Inter: "Sto cercando informazioni aggiornate...",
+            p3User1: "Trova dati concreti sui trend",
+            p3Llm1: "Uso lo strumento di ricerca...",
+            p3Llm2: "Ho trovato dati sull'adozione dell'AI generativa nelle imprese.",
             p3Inter1: "Avvio ricerca dati...",
             p3Inter2: "Sto elaborando con 2 task paralleli...",
             p4UserReq: "richiesta",
@@ -4842,11 +4846,11 @@ fullReset();
             b1Title: "Fase 1: Conversazioni",
             b1Sub: "Layer 3 \u2014 Orchestrazione Applicativa",
             b2Title: "Fase 2: Elaborazione",
-            b2Sub: "Morphing L3 \u2192 L4 \u2014 Stessa logica, prospettiva di processo",
+            b2Sub: "Morphing L3 \u2192 L4 \u2014 Stesso tipo di interazione, visto come processo",
             b3Title: "Fase 3: Multiprocessing",
             b3Sub: "Orchestrazione processi figlio paralleli",
             b4Title: "Fase 4: Operativo Completo",
-            b4Sub: "Cognitive PC \u2192 Cognitive Server \u2014 visione architetturale: definita, non costruita",
+            b4Sub: "Cognitive PC \u2192 Cognitive Server \u2014 visione architetturale, non costruita",
             bDoneTitle: "Demo Completata",
             bDoneSub: "AI-Machine Cognitive OS \u2014 Architettura Completa"
         }
@@ -4867,15 +4871,17 @@ fullReset();
         l3UserMessage = T('l3UserMsg');
         l3LlmResponse1 = T('l3LlmResp1');
         l3FinalResponse = T('l3FinalResp');
-        // Update phase3 data
-        if (typeof phase3Data !== 'undefined' && phase3Data.length >= 2) {
-            phase3Data[0].user = T('p3User1');
-            phase3Data[0].llm2 = T('p3Llm2');
-            phase3Data[0].intermediate = T('p3Inter1');
-            phase3Data[1].user = T('p3User2');
-            phase3Data[1].llm = T('p3Llm');
-            phase3Data[1].intermediate = T('p3Inter2');
-            phase3Data[1].assistant = T('p3Assist');
+        l3IntermediateMsg = T('l3Inter');
+        // Update phase 2 and 3 texts
+        if (typeof activeScenario !== 'undefined') {
+            activeScenario.phase2.user = T('p3User1');
+            activeScenario.phase2.llm1 = T('p3Llm1');
+            activeScenario.phase2.llm2 = T('p3Llm2');
+            activeScenario.phase2.intermediate = T('p3Inter1');
+            activeScenario.phase3.user = T('p3User2');
+            activeScenario.phase3.llm = T('p3Llm');
+            activeScenario.phase3.intermediate = T('p3Inter2');
+            activeScenario.phase3.assistant = T('p3Assist');
         }
     }
     
